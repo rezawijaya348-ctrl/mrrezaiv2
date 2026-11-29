@@ -8,228 +8,235 @@
 <title>Mr.rez AI</title>
 
 <style>
-:root {
+:root{
   --bg:#100d19;
   --panel:#171321;
-  --panel2:#201a2d;
+  --panel2:#211a2d;
   --purple:#a78bfa;
   --text:#f4f0ff;
   --muted:#a49bb5;
   --border:rgba(255,255,255,.08);
 }
-* {box-sizing:border-box}
-body {
+*{box-sizing:border-box}
+body{
   margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;height:100dvh;overflow:hidden;
+  font-family:Arial,sans-serif;height:100dvh;overflow:hidden
 }
-button,textarea {font:inherit}
-button {cursor:pointer}
-.app {display:flex;height:100dvh}
+button,textarea,input{font:inherit}
+button{cursor:pointer}
+.app{display:flex;height:100dvh}
 
 /* SIDEBAR */
-.sidebar {
-  width:270px;background:#15111f;border-right:1px solid var(--border);
-  padding:20px 15px;display:flex;flex-direction:column;
-  flex-shrink:0;z-index:20;
+.sidebar{
+  width:270px;background:#15111f;
+  border-right:1px solid var(--border);
+  padding:18px 15px;display:flex;
+  flex-direction:column;flex-shrink:0;z-index:20
 }
-.brand {display:flex;align-items:center;gap:11px;margin-bottom:28px}
-.logo {
+.brand{display:flex;align-items:center;gap:11px;margin-bottom:25px}
+.logo{
   width:40px;height:40px;border-radius:13px;
   background:linear-gradient(135deg,#a78bfa,#6d28d9);
-  display:grid;place-items:center;font-size:19px;font-weight:bold;color:white;
+  display:grid;place-items:center;font-weight:bold
 }
-.brand-name {font-size:18px;font-weight:bold}
-.brand-sub {font-size:11px;color:var(--muted);margin-top:4px}
-.close-menu {
+.brand-name{font-size:18px;font-weight:bold}
+.brand-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.close-menu{
   display:none;margin-left:auto;border:1px solid var(--border);
   background:var(--panel2);color:white;border-radius:9px;
-  width:35px;height:35px;font-size:22px;
+  width:35px;height:35px;font-size:22px
 }
-.new-chat {
-  width:100%;border:1px solid rgba(167,139,250,.3);color:white;
-  background:linear-gradient(135deg,#8b5cf6,#6d28d9);
-  border-radius:12px;padding:13px;text-align:left;margin-bottom:25px;
+.new-chat{
+  width:100%;border:1px solid rgba(167,139,250,.3);
+  color:white;background:linear-gradient(135deg,#8b5cf6,#6d28d9);
+  border-radius:12px;padding:13px;text-align:left;margin-bottom:20px
 }
-.section-label {
+.section-label{
   font-size:11px;color:var(--muted);margin:5px 8px 12px;
-  letter-spacing:1px;
+  letter-spacing:1px
 }
-.history {flex:1;overflow-y:auto}
-.history-item {
-  padding:11px;border-radius:10px;color:#d9d1e8;font-size:13px;
-  cursor:pointer;margin-bottom:5px;overflow:hidden;white-space:nowrap;
-  text-overflow:ellipsis;
+.history{flex:1;overflow-y:auto}
+.history-item{
+  padding:11px;border-radius:10px;color:#d9d1e8;
+  font-size:13px;cursor:pointer;margin-bottom:5px;
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis
 }
-.history-item:hover,.history-item.active {
-  background:var(--panel2);color:white;
+.history-item:hover,.history-item.active{
+  background:var(--panel2);color:white
 }
-.sidebar-bottom {border-top:1px solid var(--border);padding-top:15px}
-.profile {display:flex;align-items:center;gap:10px;padding:10px}
-.avatar {
+.sidebar-bottom{border-top:1px solid var(--border);padding-top:15px}
+.profile{display:flex;align-items:center;gap:10px;padding:10px}
+.avatar{
   width:36px;height:36px;border-radius:50%;background:#39275d;
-  display:grid;place-items:center;color:#d8c8ff;font-weight:bold;
+  display:grid;place-items:center;color:#d8c8ff;font-weight:bold
 }
-.profile small {display:block;color:var(--muted);margin-top:4px}
+.profile small{display:block;color:var(--muted);margin-top:4px}
 
 /* MAIN */
-.main {
-  flex:1;min-width:0;display:flex;flex-direction:column;position:relative;
-}
-.topbar {
+.main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+.topbar{
   height:65px;border-bottom:1px solid var(--border);
-  display:flex;align-items:center;padding:0 20px;gap:15px;flex-shrink:0;
+  display:flex;align-items:center;padding:0 20px;gap:15px;
+  flex-shrink:0
 }
-.menu-btn {border:0;background:transparent;color:white;font-size:23px}
-.top-title {font-weight:bold;font-size:15px}
-.status {
+.menu-btn{border:0;background:transparent;color:white;font-size:23px}
+.top-title{font-weight:bold;font-size:15px}
+.status{
   margin-left:auto;font-size:11px;color:#b9a4ee;
-  background:rgba(139,92,246,.12);padding:7px 10px;border-radius:20px;
+  background:rgba(139,92,246,.12);padding:7px 10px;border-radius:20px
 }
 
 /* CHAT */
-.chat-area {flex:1;overflow-y:auto;padding:25px 16px 160px}
-.chat-content {max-width:780px;margin:auto}
-.welcome {
+.chat-area{flex:1;overflow-y:auto;padding:25px 16px 180px}
+.chat-content{max-width:780px;margin:auto}
+.welcome{
   min-height:55vh;display:flex;flex-direction:column;
-  justify-content:center;align-items:center;text-align:center;
+  justify-content:center;align-items:center;text-align:center
 }
-.welcome-logo {
+.welcome-logo{
   width:75px;height:75px;border-radius:25px;
   background:linear-gradient(135deg,#a78bfa,#6d28d9);
   display:grid;place-items:center;font-size:30px;font-weight:bold;
-  box-shadow:0 0 50px rgba(139,92,246,.2);margin-bottom:25px;
+  box-shadow:0 0 50px rgba(139,92,246,.2);margin-bottom:25px
 }
-.welcome h1 {font-size:27px;margin:0 0 12px}
-.welcome p {
-  color:var(--muted);font-size:14px;line-height:1.7;max-width:430px;
+.welcome h1{font-size:27px;margin:0 0 12px}
+.welcome p{
+  color:var(--muted);font-size:14px;line-height:1.7;max-width:430px
 }
-.suggestions {
-  display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:22px;
+.suggestions{
+  display:flex;gap:9px;flex-wrap:wrap;
+  justify-content:center;margin-top:22px
 }
-.suggestion {
+.suggestion{
   background:var(--panel);border:1px solid var(--border);
-  color:#dcd3ed;padding:10px 13px;border-radius:20px;font-size:12px;
+  color:#dcd3ed;padding:10px 13px;border-radius:20px;font-size:12px
 }
-.message {display:flex;gap:12px;margin:22px 0;align-items:flex-start}
-.message.user {flex-direction:row-reverse}
-.message-avatar {
+.message{display:flex;gap:12px;margin:22px 0;align-items:flex-start}
+.message.user{flex-direction:row-reverse}
+.message-avatar{
   width:32px;height:32px;min-width:32px;border-radius:11px;
   display:grid;place-items:center;background:#34234f;
-  color:#d9c5ff;font-size:12px;font-weight:bold;
+  color:#d9c5ff;font-size:12px;font-weight:bold
 }
-.message.user .message-avatar {background:#514071}
-.message-bubble {
+.message.user .message-avatar{background:#514071}
+.message-bubble{
   max-width:85%;padding:13px 15px;border-radius:14px;
   background:var(--panel);border:1px solid var(--border);
-  font-size:14px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap;
+  font-size:14px;line-height:1.7;overflow-wrap:anywhere;
+  white-space:pre-wrap
 }
-.message.user .message-bubble {
-  background:#302345;border-color:rgba(167,139,250,.15);
+.message.user .message-bubble{
+  background:#302345;border-color:rgba(167,139,250,.15)
 }
-.message-actions {margin-top:7px}
-.speak-message {
-  border:0;background:transparent;color:#bda6ed;
-  font-size:11px;padding:4px 0;
+.message-actions{margin-top:7px;display:flex;gap:10px;flex-wrap:wrap}
+.speak-message{
+  border:0;background:transparent;color:#bda6ed;font-size:11px;padding:4px 0
+}
+.message-attachment{
+  display:block;margin-top:8px;color:#c4a8ff;font-size:12px
 }
 
 /* COMPOSER */
-.composer-wrap {
+.composer-wrap{
   position:absolute;bottom:0;left:0;right:0;
-  padding:15px 16px 18px;background:linear-gradient(transparent,var(--bg) 22%);
+  padding:15px 16px 18px;background:linear-gradient(transparent,var(--bg) 22%)
 }
-.composer {
+.composer{
   max-width:780px;margin:auto;background:#1b1726;
   border:1px solid rgba(167,139,250,.25);border-radius:18px;
-  padding:12px;box-shadow:0 10px 40px rgba(0,0,0,.2);
+  padding:12px;box-shadow:0 10px 40px rgba(0,0,0,.2)
 }
-.composer textarea {
+.composer textarea{
   width:100%;resize:none;border:0;outline:0;color:white;
   background:transparent;min-height:48px;max-height:150px;
-  font-size:14px;padding:7px;
+  font-size:14px;padding:7px
 }
-.composer textarea::placeholder {color:#81778f}
-.composer-bottom {display:flex;align-items:center;gap:8px}
-.tool-btn {
+.composer textarea::placeholder{color:#81778f}
+.composer-bottom{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tool-btn{
   border:1px solid var(--border);background:#272132;color:#c8b8e7;
-  border-radius:9px;padding:9px 11px;font-size:12px;
+  border-radius:9px;padding:9px 11px;font-size:12px
 }
-.tool-btn.active {background:#49336c;color:white}
-.send-btn {
+.tool-btn.active{background:#49336c;color:white}
+.send-btn{
   margin-left:auto;width:39px;height:39px;border:0;
   border-radius:12px;background:linear-gradient(135deg,#a78bfa,#7c3aed);
-  color:white;font-size:19px;
+  color:white;font-size:19px
 }
-.send-btn:disabled {opacity:.5}
-.disclaimer {
-  text-align:center;color:#766e83;font-size:10px;margin-top:10px;
-}
-.skill-indicator {
-  color:#c4a8ff;font-size:11px;padding:5px 8px;display:none;
-}
-.file-input {display:none}
+.send-btn:disabled{opacity:.5}
+.disclaimer{text-align:center;color:#766e83;font-size:10px;margin-top:10px}
+.skill-indicator{color:#c4a8ff;font-size:11px;padding:5px 8px;display:none}
+.file-input{display:none}
 
 /* PLUS MENU */
-.plus-container {position:relative}
-.plus-menu {
-  display:none;position:absolute;bottom:52px;left:0;width:230px;
+.plus-container{position:relative}
+.plus-menu{
+  display:none;position:absolute;bottom:52px;left:0;width:240px;
   padding:9px;background:#211b30;border:1px solid rgba(167,139,250,.2);
-  border-radius:15px;box-shadow:0 15px 45px rgba(0,0,0,.5);z-index:30;
+  border-radius:15px;box-shadow:0 15px 45px rgba(0,0,0,.5);z-index:30
 }
-.plus-menu.show {display:block}
-.plus-option {
+.plus-menu.show{display:block}
+.plus-option{
   width:100%;display:flex;align-items:center;gap:12px;
   background:transparent;border:0;color:#eee5ff;
-  padding:12px 10px;text-align:left;border-radius:9px;font-size:13px;
+  padding:12px 10px;text-align:left;border-radius:9px;font-size:13px
 }
-.plus-option:hover {background:#352747}
-.plus-icon {width:23px;text-align:center;color:#c4a8ff;font-size:17px}
-.menu-divider {height:1px;background:var(--border);margin:5px 0}
-.file-info {
-  color:#c4a8ff;font-size:11px;padding:5px 8px;display:none;
-  overflow-wrap:anywhere;
+.plus-option:hover{background:#352747}
+.plus-icon{width:23px;text-align:center;color:#c4a8ff;font-size:17px}
+.menu-divider{height:1px;background:var(--border);margin:5px 0}
+.file-info{
+  color:#c4a8ff;font-size:11px;padding:7px 8px;
+  display:none;overflow-wrap:anywhere
+}
+.file-list{display:flex;flex-direction:column;gap:6px}
+.file-chip{
+  background:#2c223b;padding:8px 10px;border-radius:9px;
+  color:#d8c8ff;font-size:12px;display:flex;justify-content:space-between;
+  align-items:center;gap:10px
+}
+.file-chip button{
+  background:transparent;border:0;color:#e7d9ff;font-size:18px
 }
 
 /* VOICE */
-.voice-panel {
+.voice-panel{
   display:none;max-width:780px;margin:0 auto 9px;
   padding:13px;background:#211b30;border:1px solid #49336c;
-  border-radius:15px;align-items:center;gap:12px;
+  border-radius:15px;align-items:center;gap:12px
 }
-.voice-panel.show {display:flex}
-.voice-status {font-size:12px;color:#d8c8ff;flex:1}
-.voice-stop {
+.voice-panel.show{display:flex}
+.voice-status{font-size:12px;color:#d8c8ff;flex:1}
+.voice-stop{
   background:#442b54;color:white;border:0;
-  border-radius:9px;padding:9px 12px;font-size:12px;
+  border-radius:9px;padding:9px 12px;font-size:12px
 }
-.voice-button {
+.voice-button{
   border:1px solid var(--border);background:#272132;color:#c8b8e7;
-  border-radius:9px;padding:9px 11px;font-size:16px;
+  border-radius:9px;padding:9px 11px;font-size:16px
 }
-.voice-button.active {background:#7045b8;color:white}
-#fileInfo {max-width:780px;margin:0 auto 5px}
+.voice-button.active{background:#7045b8;color:white}
+.menu-backdrop{display:none}
 
-.menu-backdrop {display:none}
-
-@media(max-width:650px) {
-  .sidebar {
+@media(max-width:650px){
+  .sidebar{
     position:fixed;top:0;bottom:0;left:0;height:100dvh;
     width:min(290px,85vw);box-shadow:15px 0 50px rgba(0,0,0,.45);
-    transform:translateX(-110%);transition:transform .25s ease;
+    transform:translateX(-110%);transition:transform .25s ease
   }
-  .sidebar:not(.hidden) {transform:translateX(0)}
-  .sidebar.hidden {display:flex;transform:translateX(-110%)}
-  .close-menu {display:block}
-  .menu-backdrop.show {
+  .sidebar:not(.hidden){transform:translateX(0)}
+  .sidebar.hidden{display:flex;transform:translateX(-110%)}
+  .close-menu{display:block}
+  .menu-backdrop.show{
     display:block;position:fixed;inset:0;
-    background:rgba(0,0,0,.55);z-index:15;
+    background:rgba(0,0,0,.55);z-index:15
   }
-  .topbar {padding:0 13px}
-  .chat-area {padding-left:12px;padding-right:12px}
-  .welcome h1 {font-size:23px}
-  .tool-btn {font-size:10px;padding:9px}
-  .message-bubble {max-width:90%}
-  .composer-wrap {padding:10px 10px 12px}
-  .plus-menu {width:220px}
+  .topbar{padding:0 13px}
+  .chat-area{padding-left:12px;padding-right:12px}
+  .welcome h1{font-size:23px}
+  .tool-btn{font-size:10px;padding:9px}
+  .message-bubble{max-width:90%}
+  .composer-wrap{padding:10px 10px 12px}
+  .plus-menu{width:220px}
 }
 </style>
 </head>
@@ -250,6 +257,7 @@ button {cursor:pointer}
   </div>
 
   <button class="new-chat" onclick="newChat()">＋ &nbsp; Percakapan Baru</button>
+
   <div class="section-label">RIWAYAT OBROLAN</div>
   <div class="history" id="history"></div>
 
@@ -265,6 +273,7 @@ button {cursor:pointer}
 </aside>
 
 <main class="main">
+
 <header class="topbar">
   <button class="menu-btn" onclick="toggleSidebar()">☰</button>
   <div class="top-title">Mr.rez AI</div>
@@ -283,13 +292,16 @@ button {cursor:pointer}
   </div>
 
   <div class="composer">
+
     <div class="skill-indicator" id="skillIndicator"></div>
 
     <textarea id="prompt"
       placeholder="Tanyakan sesuatu kepada Mr.rez AI..."
       rows="2" onkeydown="handleKey(event)"></textarea>
 
-    <div class="file-info" id="fileInfo"></div>
+    <div class="file-info" id="fileInfo">
+      <div class="file-list" id="fileList"></div>
+    </div>
 
     <div class="composer-bottom">
 
@@ -297,22 +309,33 @@ button {cursor:pointer}
         <button class="tool-btn" id="plusBtn" onclick="togglePlus()">＋</button>
 
         <div class="plus-menu" id="plusMenu">
+
           <button class="plus-option" onclick="chooseFile('image/*')">
             <span class="plus-icon">▧</span> Upload foto
           </button>
-          <button class="plus-option" onclick="chooseFile('.pdf,.doc,.docx,.txt,.md')">
+
+          <button class="plus-option" onclick="chooseFile('.pdf,.doc,.docx,.txt,.md,.csv,.json')">
             <span class="plus-icon">▤</span> Upload dokumen
           </button>
+
           <button class="plus-option" onclick="chooseFile('audio/*')">
             <span class="plus-icon">♫</span> Upload audio
           </button>
+
           <div class="menu-divider"></div>
+
           <button class="plus-option" onclick="document.getElementById('skillFile').click();togglePlus()">
             <span class="plus-icon">✦</span> Tambah Skill AI
           </button>
+
+          <button class="plus-option" onclick="clearSkill();togglePlus()">
+            <span class="plus-icon">⌫</span> Hapus Skill Aktif
+          </button>
+
           <button class="plus-option" onclick="exportChat();togglePlus()">
             <span class="plus-icon">↓</span> Ekspor percakapan
           </button>
+
         </div>
       </div>
 
@@ -325,12 +348,14 @@ button {cursor:pointer}
       <button class="tool-btn" onclick="exportChat()">↓ Ekspor</button>
 
       <input class="file-input" type="file" id="filePicker"
-        onchange="handleAttachment(event)">
+        multiple onchange="handleAttachment(event)">
+
       <input class="file-input" type="file" id="skillFile"
         accept=".md,.txt,text/markdown,text/plain"
         onchange="loadSkill(event)">
 
       <button class="send-btn" id="sendBtn" onclick="sendMessage()">↑</button>
+
     </div>
   </div>
 
@@ -342,63 +367,99 @@ button {cursor:pointer}
 </div>
 
 <script>
+"use strict";
+
 let chats=[];
 let activeId=null;
 let messages=[];
 let activeSkill="";
 let activeSkillName="";
 let busy=false;
+let selectedFiles=[];
 
 let recognition=null;
 let voiceMode=false;
 let dictationMode=false;
 let speaking=false;
-let selectedFile=null;
 
-const STORAGE_KEY="mrrez_chats_v1";
+const STORAGE_KEY="mrrez_chats_v2";
 
 const SpeechRecognition =
   window.SpeechRecognition || window.webkitSpeechRecognition;
 
-function saveChats() {
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(chats));
+/* STORAGE */
+
+function saveChats(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(chats));
+  }catch(e){
+    console.error(e);
+    alert("Riwayat tidak dapat disimpan. Penyimpanan perangkat mungkin penuh.");
+  }
 }
 
-function saveCurrentChat() {
+function saveCurrentChat(){
   if(!activeId)return;
+
   const chat=chats.find(c=>c.id===activeId);
   if(!chat)return;
 
   chat.messages=messages;
   chat.skill=activeSkill;
   chat.skillName=activeSkillName;
-  chat.title=messages.find(m=>m.role==="user")?.content || "Percakapan Baru";
+
+  const first=messages.find(m=>m.role==="user");
+  chat.title=first ? first.content.slice(0,60) : "Percakapan Baru";
   chat.updated=Date.now();
 
   saveChats();
   renderHistory();
 }
 
-function newChat() {
+function loadChats(){
+  try{
+    const saved=localStorage.getItem(STORAGE_KEY);
+    chats=saved?JSON.parse(saved):[];
+    if(!Array.isArray(chats))chats=[];
+  }catch(e){
+    chats=[];
+  }
+  renderHistory();
+}
+
+/* CHAT */
+
+function newChat(){
+  if(busy)return;
+
   activeId=Date.now().toString();
   messages=[];
   activeSkill="";
   activeSkillName="";
+  selectedFiles=[];
 
   chats.unshift({
-    id:activeId,title:"Percakapan Baru",messages:[],
-    skill:"",skillName:"",updated:Date.now()
+    id:activeId,
+    title:"Percakapan Baru",
+    messages:[],
+    skill:"",
+    skillName:"",
+    updated:Date.now()
   });
 
   saveChats();
   renderChat();
   renderHistory();
   updateSkillIndicator();
+  renderFiles();
   closeSidebar();
+
   document.getElementById("prompt").focus();
 }
 
-function openChat(id) {
+function openChat(id){
+  if(busy)return;
+
   const chat=chats.find(c=>c.id===id);
   if(!chat)return;
 
@@ -406,18 +467,20 @@ function openChat(id) {
   messages=chat.messages||[];
   activeSkill=chat.skill||"";
   activeSkillName=chat.skillName||"";
+  selectedFiles=[];
 
   renderChat();
   renderHistory();
   updateSkillIndicator();
+  renderFiles();
   closeSidebar();
 }
 
-function renderHistory() {
+function renderHistory(){
   const history=document.getElementById("history");
   history.innerHTML="";
 
-  chats.sort((a,b)=>b.updated-a.updated);
+  chats.sort((a,b)=>(b.updated||0)-(a.updated||0));
 
   chats.forEach(chat=>{
     const item=document.createElement("div");
@@ -429,13 +492,14 @@ function renderHistory() {
   });
 }
 
-function renderChat() {
+function renderChat(){
   const content=document.getElementById("chatContent");
   content.innerHTML="";
 
-  if(!messages.length) {
+  if(!messages.length){
     const welcome=document.createElement("div");
     welcome.className="welcome";
+
     welcome.innerHTML=`
       <div class="welcome-logo">R</div>
       <h1>Halo, selamat datang!</h1>
@@ -445,15 +509,17 @@ function renderChat() {
         <button class="suggestion" onclick="suggest('Berikan ide kreatif')">◈ Ide kreatif</button>
         <button class="suggestion" onclick="suggest('Bantu saya membuat program')">⌘ Pemrograman</button>
       </div>`;
+
     content.appendChild(welcome);
   }
 
-  messages.forEach(m=>addMessage(m.content,m.role));
+  messages.forEach(m=>addMessage(m.content,m.role,m.files||[]));
   scrollBottom();
 }
 
-function addMessage(text,role) {
+function addMessage(text,role,files=[]){
   const content=document.getElementById("chatContent");
+
   const row=document.createElement("div");
   row.className="message "+role;
 
@@ -462,20 +528,45 @@ function addMessage(text,role) {
   avatar.textContent=role==="user"?"R":"AI";
 
   const wrapper=document.createElement("div");
+
   const bubble=document.createElement("div");
   bubble.className="message-bubble";
   bubble.textContent=text;
 
   wrapper.appendChild(bubble);
 
-  if(role==="assistant") {
+  if(files&&files.length){
+    files.forEach(file=>{
+      const info=document.createElement("div");
+      info.className="message-attachment";
+      info.textContent="📎 "+file.name;
+      wrapper.appendChild(info);
+    });
+  }
+
+  if(role==="assistant"){
     const actions=document.createElement("div");
     actions.className="message-actions";
+
     const speak=document.createElement("button");
     speak.className="speak-message";
     speak.textContent="🔊 Bacakan jawaban";
     speak.onclick=()=>speakText(text);
+
+    const copy=document.createElement("button");
+    copy.className="speak-message";
+    copy.textContent="▣ Salin";
+    copy.onclick=async()=>{
+      try{
+        await navigator.clipboard.writeText(text);
+        copy.textContent="✓ Disalin";
+      }catch(e){
+        alert("Tidak dapat menyalin otomatis.");
+      }
+    };
+
     actions.appendChild(speak);
+    actions.appendChild(copy);
     wrapper.appendChild(actions);
   }
 
@@ -487,46 +578,81 @@ function addMessage(text,role) {
   return bubble;
 }
 
-function scrollBottom() {
+function scrollBottom(){
   const area=document.getElementById("chatArea");
-  setTimeout(()=>area.scrollTop=area.scrollHeight,50);
+  area.scrollTop=area.scrollHeight;
 }
 
-async function sendMessage() {
+function suggest(text){
+  document.getElementById("prompt").value=text;
+  sendMessage();
+}
+
+/* SEND */
+
+async function sendMessage(){
   const input=document.getElementById("prompt");
   const text=input.value.trim();
 
-  if(!text||busy)return;
+  if(busy)return;
+  if(!text&&!selectedFiles.length)return;
+
   if(!activeId)newChat();
 
+  const filesToSend=selectedFiles.slice();
+
   input.value="";
-  messages.push({role:"user",content:text});
-  addMessage(text,"user");
+  selectedFiles=[];
+  renderFiles();
+
+  const userMessage={
+    role:"user",
+    content:text||"Tolong periksa lampiran yang saya kirim.",
+    files:filesToSend.map(f=>({name:f.name}))
+  };
+
+  messages.push(userMessage);
+  addMessage(userMessage.content,"user",userMessage.files);
   saveCurrentChat();
 
   const loading=addMessage("Mr.rez AI sedang berpikir...","assistant");
-  const btn=document.getElementById("sendBtn");
 
+  const btn=document.getElementById("sendBtn");
   busy=true;
   btn.disabled=true;
 
-  try {
+  try{
+    const payload={
+      messages:messages.map(m=>({
+        role:m.role,
+        content:m.content
+      })),
+      skills:activeSkill?[{
+        name:activeSkillName,
+        content:activeSkill
+      }]:[],
+      attachments:filesToSend
+    };
+
     const response=await fetch("/api/chat",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        messages:messages,
-        skills:activeSkill?[{
-          name:activeSkillName,
-          content:activeSkill
-        }]:[]
-      })
+      body:JSON.stringify(payload)
     });
 
-    const data=await response.json();
-    if(!response.ok)throw new Error(data.error||"Permintaan gagal.");
+    let data;
+    try{
+      data=await response.json();
+    }catch(e){
+      throw new Error("Server mengembalikan respons yang tidak valid.");
+    }
 
-    const answer=data.reply||data.response||data.text||"AI tidak memberikan jawaban.";
+    if(!response.ok){
+      throw new Error(data.error||"Permintaan gagal.");
+    }
+
+    const answer=data.reply||data.response||data.text||
+      "AI tidak memberikan jawaban.";
 
     loading.parentElement.parentElement.remove();
 
@@ -534,115 +660,208 @@ async function sendMessage() {
     addMessage(answer,"assistant");
     saveCurrentChat();
 
-    if(voiceMode) {
-      speakText(answer);
-    }
+    if(voiceMode)speakText(answer);
 
-  } catch(error) {
+  }catch(error){
     loading.textContent="Terjadi kesalahan: "+error.message;
-  } finally {
+  }finally{
     busy=false;
     btn.disabled=false;
     input.focus();
 
-    if(voiceMode&&!speaking) {
-      setTimeout(startVoiceListening,500);
+    if(voiceMode&&!speaking){
+      setTimeout(startVoiceListening,700);
     }
   }
 }
 
-function handleKey(event) {
-  if(event.key==="Enter"&&!event.shiftKey) {
+function handleKey(event){
+  if(event.key==="Enter"&&!event.shiftKey){
     event.preventDefault();
     sendMessage();
   }
 }
 
-function suggest(text) {
-  document.getElementById("prompt").value=text;
-  sendMessage();
+/* SIDEBAR */
+
+function toggleSidebar(){
+  const sidebar=document.getElementById("sidebar");
+  const backdrop=document.getElementById("menuBackdrop");
+
+  sidebar.classList.toggle("hidden");
+  backdrop.classList.toggle("show");
 }
 
-/* MENU PLUS */
-function togglePlus() {
+function closeSidebar(){
+  document.getElementById("sidebar").classList.add("hidden");
+  document.getElementById("menuBackdrop").classList.remove("show");
+}
+
+/* PLUS */
+
+function togglePlus(){
   document.getElementById("plusMenu").classList.toggle("show");
 }
 
-function chooseFile(accept) {
+function closePlus(){
+  document.getElementById("plusMenu").classList.remove("show");
+}
+
+function chooseFile(accept){
   const picker=document.getElementById("filePicker");
   picker.accept=accept;
   picker.click();
-  togglePlus();
+  closePlus();
 }
 
-function handleAttachment(event) {
-  const file=event.target.files[0];
-  if(!file)return;
+/* ATTACHMENTS */
 
-  selectedFile=file;
-
-  const info=document.getElementById("fileInfo");
-  info.style.display="block";
-  info.textContent="📎 "+file.name+" ("+(file.size/1024).toFixed(1)+" KB)";
-
-  alert(
-    "File berhasil dipilih. Namun endpoint /api/chat saat ini belum menerima file biner. Upload foto, PDF, dan audio memerlukan pengembangan backend tambahan."
-  );
-
+async function handleAttachment(event){
+  const files=Array.from(event.target.files||[]);
   event.target.value="";
+
+  if(!files.length)return;
+
+  for(const file of files){
+    if(file.size>5*1024*1024){
+      alert(file.name+" melebihi batas 5 MB.");
+      continue;
+    }
+
+    if(selectedFiles.length>=5){
+      alert("Maksimal 5 file dalam satu pesan.");
+      break;
+    }
+
+    try{
+      const data=await readFileAsBase64(file);
+
+      selectedFiles.push({
+        name:file.name,
+        type:file.type||"application/octet-stream",
+        size:file.size,
+        data:data
+      });
+    }catch(e){
+      alert("Gagal membaca "+file.name);
+    }
+  }
+
+  renderFiles();
+}
+
+function readFileAsBase64(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+
+    reader.onload=()=>{
+      const result=String(reader.result||"");
+      const base64=result.split(",")[1]||"";
+      resolve(base64);
+    };
+
+    reader.onerror=reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderFiles(){
+  const info=document.getElementById("fileInfo");
+  const list=document.getElementById("fileList");
+
+  list.innerHTML="";
+
+  if(!selectedFiles.length){
+    info.style.display="none";
+    return;
+  }
+
+  info.style.display="block";
+
+  selectedFiles.forEach((file,index)=>{
+    const chip=document.createElement("div");
+    chip.className="file-chip";
+
+    const name=document.createElement("span");
+    name.textContent="📎 "+file.name;
+
+    const remove=document.createElement("button");
+    remove.textContent="×";
+    remove.title="Hapus lampiran";
+    remove.onclick=()=>{
+      selectedFiles.splice(index,1);
+      renderFiles();
+    };
+
+    chip.appendChild(name);
+    chip.appendChild(remove);
+    list.appendChild(chip);
+  });
 }
 
 /* SKILL */
-function loadSkill(event) {
+
+function loadSkill(event){
   const file=event.target.files[0];
+  event.target.value="";
+
   if(!file)return;
 
-  if(file.size>200*1024) {
-    alert("Ukuran file maksimal 200 KB.");
-    event.target.value="";
+  if(file.size>200*1024){
+    alert("Ukuran skill maksimal 200 KB.");
     return;
   }
 
   const reader=new FileReader();
 
-  reader.onload=function(e) {
+  reader.onload=function(e){
     activeSkill=String(e.target.result||"");
     activeSkillName=file.name;
+
     updateSkillIndicator();
     saveCurrentChat();
+
     alert("Skill berhasil dimuat: "+file.name);
-    event.target.value="";
   };
 
   reader.onerror=()=>{
     alert("Gagal membaca file skill.");
-    event.target.value="";
   };
 
   reader.readAsText(file);
 }
 
-function updateSkillIndicator() {
+function clearSkill(){
+  activeSkill="";
+  activeSkillName="";
+  updateSkillIndicator();
+  saveCurrentChat();
+}
+
+function updateSkillIndicator(){
   const indicator=document.getElementById("skillIndicator");
 
-  if(activeSkill) {
+  if(activeSkill){
     indicator.style.display="block";
     indicator.textContent="✦ Skill aktif: "+activeSkillName;
-  } else {
+  }else{
     indicator.style.display="none";
     indicator.textContent="";
   }
 }
 
-/* EKSPOR */
-function exportChat() {
-  if(!messages.length) {
+/* EXPORT */
+
+function exportChat(){
+  if(!messages.length){
     alert("Belum ada percakapan untuk diekspor.");
     return;
   }
 
   const content=messages.map(m=>
-    (m.role==="user"?"Kamu":"Mr.rez AI")+":\n"+m.content
+    (m.role==="user"?"Kamu":"Mr.rez AI")+":\n"+m.content+
+    (m.files&&m.files.length?
+      "\nLampiran: "+m.files.map(f=>f.name).join(", "):"")
   ).join("\n\n----------------\n\n");
 
   const blob=new Blob([content],{type:"text/plain;charset=utf-8"});
@@ -651,25 +870,27 @@ function exportChat() {
 
   a.href=url;
   a.download="percakapan-mrrez-ai.txt";
+  document.body.appendChild(a);
   a.click();
+  a.remove();
 
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
-/* MIKROFON: SPEECH TO TEXT */
-function startDictation() {
-  if(!SpeechRecognition) {
-    alert("Browser ini belum mendukung pengenalan suara. Coba gunakan Chrome Android.");
+/* DICTATION */
+
+function startDictation(){
+  if(!SpeechRecognition){
+    alert("Browser ini belum mendukung pengenalan suara. Coba gunakan Chrome.");
     return;
   }
 
-  if(recognition) {
-    recognition.stop();
+  if(recognition){
+    try{recognition.stop()}catch(e){}
     recognition=null;
   }
 
   dictationMode=true;
-
   recognition=new SpeechRecognition();
   recognition.lang="id-ID";
   recognition.continuous=false;
@@ -678,250 +899,180 @@ function startDictation() {
   const mic=document.getElementById("micBtn");
   mic.classList.add("active");
 
-  recognition.onresult=function(event) {
+  recognition.onresult=function(event){
     let transcript="";
 
-    for(let i=0;i<event.results.length;i++) {
+    for(let i=0;i<event.results.length;i++){
       transcript+=event.results[i][0].transcript;
     }
 
     document.getElementById("prompt").value=transcript;
   };
 
-  recognition.onerror=function(event) {
-    if(event.error!=="no-speech"&&event.error!=="aborted") {
+  recognition.onerror=function(event){
+    if(event.error!=="no-speech"&&event.error!=="aborted"){
       alert("Mikrofon: "+event.error);
     }
   };
 
-  recognition.onend=function() {
+  recognition.onend=function(){
     mic.classList.remove("active");
     recognition=null;
     dictationMode=false;
   };
 
-  try {
+  try{
     recognition.start();
-  } catch(e) {
+  }catch(e){
     mic.classList.remove("active");
     recognition=null;
-    dictationMode=false;
   }
 }
 
-/* SUARA AI */
-function speakText(text) {
-  if(!("speechSynthesis" in window)) {
-    alert("Browser belum mendukung suara AI.");
-    return;
-  }
+/* VOICE MODE */
 
-  window.speechSynthesis.cancel();
-
-  const utterance=new SpeechSynthesisUtterance(text);
-  utterance.lang="id-ID";
-  utterance.rate=1;
-  utterance.pitch=1;
-  utterance.volume=1;
-
-  const voices=window.speechSynthesis.getVoices();
-  const indo=voices.find(v=>v.lang.toLowerCase().startsWith("id"));
-
-  if(indo)utterance.voice=indo;
-
-  utterance.onstart=()=>{
-    speaking=true;
-    updateVoiceStatus("Mr.rez AI sedang berbicara...");
-  };
-
-  utterance.onend=()=>{
-    speaking=false;
-
-    if(voiceMode) {
-      updateVoiceStatus("Silakan berbicara...");
-      setTimeout(startVoiceListening,400);
-    }
-  };
-
-  utterance.onerror=()=>{
-    speaking=false;
-    if(voiceMode)setTimeout(startVoiceListening,500);
-  };
-
-  window.speechSynthesis.speak(utterance);
-}
-
-/* MODE PERCAKAPAN SUARA */
-function toggleVoiceMode() {
-  if(voiceMode) {
+function toggleVoiceMode(){
+  if(voiceMode){
     stopVoiceMode();
+  }else{
+    voiceMode=true;
+
+    document.getElementById("voicePanel").classList.add("show");
+    document.getElementById("voiceModeBtn").classList.add("active");
+    document.getElementById("voiceStatus").textContent="Mode suara aktif";
+
+    startVoiceListening();
+  }
+}
+
+function stopVoiceMode(){
+  voiceMode=false;
+  dictationMode=false;
+
+  document.getElementById("voicePanel").classList.remove("show");
+  document.getElementById("voiceModeBtn").classList.remove("active");
+  document.getElementById("micBtn").classList.remove("active");
+
+  if(recognition){
+    try{recognition.stop()}catch(e){}
+    recognition=null;
+  }
+
+  if(window.speechSynthesis){
+    speechSynthesis.cancel();
+  }
+
+  speaking=false;
+}
+
+function startVoiceListening(){
+  if(!voiceMode||busy||speaking)return;
+
+  if(!SpeechRecognition){
+    document.getElementById("voiceStatus").textContent=
+      "Browser tidak mendukung mode suara.";
     return;
   }
 
-  if(!SpeechRecognition) {
-    alert("Mode suara memerlukan browser yang mendukung Speech Recognition. Gunakan Chrome Android.");
-    return;
-  }
-
-  voiceMode=true;
-
-  document.getElementById("voicePanel").classList.add("show");
-  document.getElementById("voiceModeBtn").classList.add("active");
-  updateVoiceStatus("Mengaktifkan mikrofon...");
-
-  startVoiceListening();
-}
-
-function updateVoiceStatus(text) {
-  document.getElementById("voiceStatus").textContent=text;
-}
-
-function startVoiceListening() {
-  if(!voiceMode||busy||speaking||recognition)return;
+  if(recognition)return;
 
   recognition=new SpeechRecognition();
   recognition.lang="id-ID";
   recognition.continuous=false;
   recognition.interimResults=false;
 
-  recognition.onstart=()=>{
-    updateVoiceStatus("🎙 Mendengarkan suara kamu...");
-  };
+  document.getElementById("voiceStatus").textContent=
+    "Silakan berbicara...";
+  document.getElementById("micBtn").classList.add("active");
 
-  recognition.onresult=event=>{
-    const text=event.results[0][0].transcript.trim();
+  recognition.onresult=function(event){
+    const transcript=event.results[0][0].transcript;
+    document.getElementById("prompt").value=transcript;
 
-    if(text) {
-      document.getElementById("prompt").value=text;
-      updateVoiceStatus("Mengirim pesan...");
-      sendMessage();
+    if(voiceMode){
+      setTimeout(sendMessage,300);
     }
   };
 
-  recognition.onerror=event=>{
-    if(event.error==="not-allowed") {
-      updateVoiceStatus("Izin mikrofon ditolak.");
-      stopVoiceMode();
+  recognition.onerror=function(event){
+    if(event.error==="not-allowed"){
+      document.getElementById("voiceStatus").textContent=
+        "Izin mikrofon ditolak.";
     }
   };
 
-  recognition.onend=()=>{
+  recognition.onend=function(){
     recognition=null;
+    document.getElementById("micBtn").classList.remove("active");
 
-    if(voiceMode&&!busy&&!speaking) {
-      setTimeout(startVoiceListening,600);
+    if(voiceMode&&!busy&&!speaking){
+      setTimeout(startVoiceListening,900);
     }
   };
 
-  try {
+  try{
     recognition.start();
-  } catch(e) {
-    recognition=null;
-    if(voiceMode)setTimeout(startVoiceListening,1000);
-  }
-}
-
-function stopVoiceMode() {
-  voiceMode=false;
-  dictationMode=false;
-
-  if(recognition) {
-    recognition.onend=null;
-    recognition.stop();
+  }catch(e){
     recognition=null;
   }
-
-  window.speechSynthesis?.cancel();
-  speaking=false;
-
-  document.getElementById("voicePanel").classList.remove("show");
-  document.getElementById("voiceModeBtn").classList.remove("active");
-  document.getElementById("micBtn").classList.remove("active");
 }
 
-/* SIDEBAR */
-function toggleSidebar() {
-  const sidebar=document.getElementById("sidebar");
+/* TEXT TO SPEECH */
 
-  if(window.innerWidth<=650) {
-    sidebar.classList.toggle("hidden");
-    updateBackdrop();
-  } else {
-    sidebar.classList.toggle("hidden");
-  }
-}
-
-function closeSidebar() {
-  if(window.innerWidth>650)return;
-
-  document.getElementById("sidebar").classList.add("hidden");
-  updateBackdrop();
-}
-
-function updateBackdrop() {
-  const sidebar=document.getElementById("sidebar");
-  const backdrop=document.getElementById("menuBackdrop");
-
-  backdrop.classList.toggle(
-    "show",
-    window.innerWidth<=650&&!sidebar.classList.contains("hidden")
-  );
-}
-
-function deleteCurrentChat() {
-  if(!activeId)return;
-  if(!confirm("Hapus percakapan ini?"))return;
-
-  chats=chats.filter(c=>c.id!==activeId);
-  activeId=null;
-  messages=[];
-  activeSkill="";
-  activeSkillName="";
-
-  saveChats();
-  newChat();
-  renderHistory();
-}
-
-function loadChats() {
-  try {
-    chats=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
-    if(!Array.isArray(chats))chats=[];
-  } catch {
-    chats=[];
+function speakText(text){
+  if(!window.speechSynthesis){
+    alert("Browser tidak mendukung pembacaan suara.");
+    return;
   }
 
-  if(chats.length)openChat(chats[0].id);
-  else newChat();
+  speechSynthesis.cancel();
 
-  renderHistory();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang="id-ID";
+  utterance.rate=1;
+  utterance.pitch=1;
+
+  speaking=true;
+
+  utterance.onstart=function(){
+    document.getElementById("voiceStatus").textContent=
+      "Mr.rez AI sedang berbicara...";
+  };
+
+  utterance.onend=function(){
+    speaking=false;
+
+    if(voiceMode){
+      setTimeout(startVoiceListening,700);
+    }
+  };
+
+  utterance.onerror=function(){
+    speaking=false;
+  };
+
+  speechSynthesis.speak(utterance);
 }
 
-function setupMenu() {
-  const sidebar=document.getElementById("sidebar");
+/* INIT */
 
-  if(window.innerWidth<=650) {
-    sidebar.classList.add("hidden");
-  } else {
-    sidebar.classList.remove("hidden");
-  }
-
-  updateBackdrop();
-}
-
-document.addEventListener("click",function(event) {
+document.addEventListener("click",function(event){
   const menu=document.getElementById("plusMenu");
   const container=document.querySelector(".plus-container");
 
-  if(!container.contains(event.target)) {
-    menu.classList.remove("show");
+  if(menu.classList.contains("show")&&!container.contains(event.target)){
+    closePlus();
   }
 });
 
-window.addEventListener("resize",setupMenu);
-
-setupMenu();
 loadChats();
+
+if(chats.length){
+  openChat(chats[0].id);
+}else{
+  renderChat();
+}
 </script>
+
 </body>
 </html>
