@@ -1,9 +1,722 @@
 
-async function sendMessage(){
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d19">
+<title>Mr.rez AI</title>
+
+<style>
+:root {
+  --bg: #100d19;
+  --panel: #171321;
+  --panel2: #201a2d;
+  --purple: #a78bfa;
+  --purple2: #8b5cf6;
+  --text: #f4f0ff;
+  --muted: #a49bb5;
+  --border: rgba(255,255,255,.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+button, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  display: flex;
+  height: 100dvh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 270px;
+  background: #15111f;
+  border-right: 1px solid var(--border);
+  padding: 20px 15px;
+  display: flex;
+  flex-direction: column;
+  transition: .25s;
+  flex-shrink: 0;
+}
+
+.sidebar.hidden {
+  display: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 28px;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#a78bfa,#6d28d9);
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  font-weight: bold;
+  color: white;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.new-chat {
+  width: 100%;
+  border: 1px solid rgba(167,139,250,.3);
+  color: white;
+  background: linear-gradient(135deg,#8b5cf6,#6d28d9);
+  border-radius: 12px;
+  padding: 13px;
+  text-align: left;
+  margin-bottom: 25px;
+}
+
+.section-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 5px 8px 12px;
+  letter-spacing: 1px;
+}
+
+.history {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.history-item {
+  padding: 11px;
+  border-radius: 10px;
+  color: #d9d1e8;
+  font-size: 13px;
+  cursor: pointer;
+  margin-bottom: 5px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.history-item:hover,
+.history-item.active {
+  background: var(--panel2);
+  color: white;
+}
+
+.sidebar-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #39275d;
+  display: grid;
+  place-items: center;
+  color: #d8c8ff;
+  font-weight: bold;
+}
+
+.profile small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* MAIN */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.topbar {
+  height: 65px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 15px;
+}
+
+.menu-btn {
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 23px;
+}
+
+.top-title {
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.status {
+  margin-left: auto;
+  font-size: 11px;
+  color: #b9a4ee;
+  background: rgba(139,92,246,.12);
+  padding: 7px 10px;
+  border-radius: 20px;
+}
+
+/* CHAT */
+
+.chat-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 25px 16px 160px;
+}
+
+.chat-content {
+  max-width: 780px;
+  margin: auto;
+}
+
+.welcome {
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.welcome-logo {
+  width: 75px;
+  height: 75px;
+  border-radius: 25px;
+  background: linear-gradient(135deg,#a78bfa,#6d28d9);
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  font-weight: bold;
+  box-shadow: 0 0 50px rgba(139,92,246,.2);
+  margin-bottom: 25px;
+}
+
+.welcome h1 {
+  font-size: 27px;
+  margin: 0 0 12px;
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 430px;
+}
+
+.suggestions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.suggestion {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: #dcd3ed;
+  padding: 10px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.message {
+  display: flex;
+  gap: 12px;
+  margin: 22px 0;
+  align-items: flex-start;
+}
+
+.message.user {
+  flex-direction: row-reverse;
+}
+
+.message-avatar {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: #34234f;
+  color: #d9c5ff;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.message.user .message-avatar {
+  background: #514071;
+}
+
+.message-bubble {
+  max-width: 85%;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.message.user .message-bubble {
+  background: #302345;
+  border-color: rgba(167,139,250,.15);
+}
+
+/* COMPOSER */
+
+.composer-wrap {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 15px 16px 18px;
+  background: linear-gradient(transparent,var(--bg) 22%);
+}
+
+.composer {
+  max-width: 780px;
+  margin: auto;
+  background: #1b1726;
+  border: 1px solid rgba(167,139,250,.25);
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.2);
+}
+
+.composer textarea {
+  width: 100%;
+  resize: none;
+  border: 0;
+  outline: 0;
+  color: white;
+  background: transparent;
+  min-height: 48px;
+  max-height: 150px;
+  font-size: 14px;
+  padding: 7px;
+}
+
+.composer textarea::placeholder {
+  color: #81778f;
+}
+
+.composer-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tool-btn {
+  border: 1px solid var(--border);
+  background: #272132;
+  color: #c8b8e7;
+  border-radius: 9px;
+  padding: 9px 11px;
+  font-size: 11px;
+}
+
+.send-btn {
+  margin-left: auto;
+  width: 39px;
+  height: 39px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg,#a78bfa,#7c3aed);
+  color: white;
+  font-size: 19px;
+}
+
+.send-btn:disabled {
+  opacity: .5;
+}
+
+.disclaimer {
+  text-align: center;
+  color: #766e83;
+  font-size: 10px;
+  margin-top: 10px;
+}
+
+.skill-indicator {
+  color: #c4a8ff;
+  font-size: 11px;
+  padding: 5px 8px;
+  display: none;
+}
+
+.file-input {
+  display: none;
+}
+
+@media(max-width:650px) {
+  .sidebar {
+    position: absolute;
+    z-index: 10;
+    height: 100%;
+    box-shadow: 15px 0 50px rgba(0,0,0,.4);
+  }
+
+  .sidebar.hidden {
+    display: none;
+  }
+
+  .topbar {
+    padding: 0 13px;
+  }
+
+  .chat-area {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .welcome h1 {
+    font-size: 23px;
+  }
+
+  .tool-btn {
+    font-size: 10px;
+    padding: 9px;
+  }
+
+  .message-bubble {
+    max-width: 90%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <div class="logo">R</div>
+      <div>
+        <div class="brand-name">Mr.rez AI</div>
+        <div class="brand-sub">Your intelligent assistant</div>
+      </div>
+    </div>
+
+    <button class="new-chat" onclick="newChat()">
+      ＋ &nbsp; Percakapan Baru
+    </button>
+
+    <div class="section-label">RIWAYAT OBROLAN</div>
+    <div class="history" id="history"></div>
+
+    <div class="sidebar-bottom">
+      <div class="profile">
+        <div class="avatar">R</div>
+        <div>
+          <div style="font-size:13px">Pengguna Mr.rez</div>
+          <small>Akun perangkat</small>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <div class="top-title">Mr.rez AI</div>
+      <div class="status">● AI Assistant</div>
+    </header>
+
+    <section class="chat-area" id="chatArea">
+      <div class="chat-content" id="chatContent">
+
+        <div class="welcome" id="welcome">
+          <div class="welcome-logo">R</div>
+          <h1>Selamat datang di Mr.rez AI</h1>
+          <p>
+            Asisten AI pribadi yang siap membantu menjawab
+            pertanyaan, mencari ide, belajar, dan berkarya.
+          </p>
+
+          <div class="suggestions">
+            <button class="suggestion"
+              onclick="suggest('Bantu saya belajar')">
+              ✦ Belajar
+            </button>
+
+            <button class="suggestion"
+              onclick="suggest('Berikan ide proyek kreatif')">
+              ◈ Ide kreatif
+            </button>
+
+            <button class="suggestion"
+              onclick="suggest('Bantu saya membuat kode program')">
+              ⌘ Pemrograman
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="composer-wrap">
+
+      <div class="composer">
+
+        <div class="skill-indicator" id="skillIndicator"></div>
+
+        <textarea
+          id="prompt"
+          placeholder="Tanyakan sesuatu kepada Mr.rez AI..."
+          rows="2"
+          onkeydown="handleKey(event)"
+        ></textarea>
+
+        <div class="composer-bottom">
+
+          <button class="tool-btn"
+            onclick="document.getElementById('skillFile').click()">
+            ＋ Tambah Skill
+          </button>
+
+          <button class="tool-btn" onclick="exportChat()">
+            ↓ Ekspor
+          </button>
+
+          <input
+            class="file-input"
+            type="file"
+            id="skillFile"
+            accept=".md,.txt,text/markdown,text/plain"
+            onchange="loadSkill(event)"
+          >
+
+          <button class="send-btn" id="sendBtn"
+            onclick="sendMessage()">↑</button>
+
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        Mr.rez AI dapat membuat kesalahan. Periksa informasi penting.
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+let chats = [];
+let activeId = null;
+let messages = [];
+let activeSkill = "";
+let activeSkillName = "";
+let busy = false;
+
+const STORAGE_KEY = "mrrez_chats_v1";
+
+function saveChats() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
+}
+
+function saveCurrentChat() {
+  if (!activeId) return;
+
+  const chat = chats.find(c => c.id === activeId);
+  if (!chat) return;
+
+  chat.messages = messages;
+  chat.skill = activeSkill;
+  chat.skillName = activeSkillName;
+  chat.title = messages.find(m => m.role === "user")?.content
+    || "Percakapan Baru";
+
+  chat.updated = Date.now();
+
+  saveChats();
+  renderHistory();
+}
+
+function newChat() {
+  activeId = Date.now().toString();
+  messages = [];
+  activeSkill = "";
+  activeSkillName = "";
+
+  chats.unshift({
+    id: activeId,
+    title: "Percakapan Baru",
+    messages: [],
+    skill: "",
+    skillName: "",
+    updated: Date.now()
+  });
+
+  saveChats();
+  renderChat();
+  renderHistory();
+  updateSkillIndicator();
+
+  document.getElementById("prompt").focus();
+}
+
+function openChat(id) {
+  const chat = chats.find(c => c.id === id);
+  if (!chat) return;
+
+  activeId = id;
+  messages = chat.messages || [];
+  activeSkill = chat.skill || "";
+  activeSkillName = chat.skillName || "";
+
+  renderChat();
+  renderHistory();
+  updateSkillIndicator();
+}
+
+function renderHistory() {
+  const history = document.getElementById("history");
+
+  history.innerHTML = "";
+
+  chats.sort((a,b) => b.updated - a.updated);
+
+  chats.forEach(chat => {
+    const item = document.createElement("div");
+
+    item.className =
+      "history-item" + (chat.id === activeId ? " active" : "");
+
+    item.textContent = chat.title || "Percakapan Baru";
+    item.title = item.textContent;
+
+    item.onclick = () => openChat(chat.id);
+
+    history.appendChild(item);
+  });
+}
+
+function renderChat() {
+  const content = document.getElementById("chatContent");
+  content.innerHTML = "";
+
+  if (!messages.length) {
+    const welcome = document.createElement("div");
+    welcome.className = "welcome";
+
+    welcome.innerHTML = `
+      <div class="welcome-logo">R</div>
+      <h1>Halo, selamat datang!</h1>
+      <p>Apa yang ingin kamu kerjakan hari ini?</p>
+      <div class="suggestions">
+        <button class="suggestion"
+          onclick="suggest('Bantu saya belajar')">✦ Belajar</button>
+        <button class="suggestion"
+          onclick="suggest('Berikan ide kreatif')">◈ Ide kreatif</button>
+        <button class="suggestion"
+          onclick="suggest('Bantu saya membuat program')">⌘ Pemrograman</button>
+      </div>
+    `;
+
+    content.appendChild(welcome);
+  }
+
+  messages.forEach(message => {
+    addMessage(message.content, message.role);
+  });
+
+  scrollBottom();
+}
+
+function addMessage(text, role) {
+  const content = document.getElementById("chatContent");
+
+  const row = document.createElement("div");
+  row.className = "message " + role;
+
+  const avatar = document.createElement("div");
+  avatar.className = "message-avatar";
+  avatar.textContent = role === "user" ? "R" : "AI";
+
+  const bubble = document.createElement("div");
+  bubble.className = "message-bubble";
+  bubble.textContent = text;
+
+  row.appendChild(avatar);
+  row.appendChild(bubble);
+
+  content.appendChild(row);
+
+  scrollBottom();
+
+  return bubble;
+}
+
+function scrollBottom() {
+  const area = document.getElementById("chatArea");
+
+  setTimeout(() => {
+    area.scrollTop = area.scrollHeight;
+  }, 50);
+}
+
+async function sendMessage() {
   const input = document.getElementById("prompt");
   const text = input.value.trim();
 
-  if(!text || busy) return;
+  if (!text || busy) return;
+
+  if (!activeId) newChat();
 
   input.value = "";
 
@@ -44,10 +757,8 @@ async function sendMessage(){
 
     const data = await response.json();
 
-    if(!response.ok){
-      throw new Error(
-        data.error || "Permintaan gagal."
-      );
+    if (!response.ok) {
+      throw new Error(data.error || "Permintaan gagal.");
     }
 
     const answer =
@@ -66,7 +777,7 @@ async function sendMessage(){
     addMessage(answer, "assistant");
     saveCurrentChat();
 
-  } catch(error) {
+  } catch (error) {
     loading.textContent =
       "Terjadi kesalahan: " + error.message;
 
@@ -76,3 +787,132 @@ async function sendMessage(){
     input.focus();
   }
 }
+
+function handleKey(event) {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+}
+
+function suggest(text) {
+  document.getElementById("prompt").value = text;
+  sendMessage();
+}
+
+function loadSkill(event) {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (file.size > 200 * 1024) {
+    alert("Ukuran file maksimal 200 KB.");
+    event.target.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    activeSkill = String(e.target.result || "");
+    activeSkillName = file.name;
+
+    updateSkillIndicator();
+    saveCurrentChat();
+
+    alert("Skill berhasil dimuat: " + file.name);
+    event.target.value = "";
+  };
+
+  reader.onerror = function() {
+    alert("Gagal membaca file skill.");
+    event.target.value = "";
+  };
+
+  reader.readAsText(file);
+}
+
+function updateSkillIndicator() {
+  const indicator = document.getElementById("skillIndicator");
+
+  if (activeSkill) {
+    indicator.style.display = "block";
+    indicator.textContent = "✦ Skill aktif: " + activeSkillName;
+  } else {
+    indicator.style.display = "none";
+    indicator.textContent = "";
+  }
+}
+
+function exportChat() {
+  if (!messages.length) {
+    alert("Belum ada percakapan untuk diekspor.");
+    return;
+  }
+
+  const content = messages.map(m =>
+    (m.role === "user" ? "Kamu" : "Mr.rez AI") +
+    ":\n" + m.content
+  ).join("\n\n----------------\n\n");
+
+  const blob = new Blob([content], {
+    type: "text/plain;charset=utf-8"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "percakapan-mrrez-ai.txt";
+  a.click();
+
+  URL.revokeObjectURL(url);
+}
+
+function toggleSidebar() {
+  document.getElementById("sidebar")
+    .classList.toggle("hidden");
+}
+
+function deleteCurrentChat() {
+  if (!activeId) return;
+
+  if (!confirm("Hapus percakapan ini?")) return;
+
+  chats = chats.filter(c => c.id !== activeId);
+
+  activeId = null;
+  messages = [];
+  activeSkill = "";
+  activeSkillName = "";
+
+  saveChats();
+  newChat();
+  renderHistory();
+}
+
+function loadChats() {
+  try {
+    chats = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "[]"
+    );
+
+    if (!Array.isArray(chats)) chats = [];
+  } catch {
+    chats = [];
+  }
+
+  if (chats.length) {
+    openChat(chats[0].id);
+  } else {
+    newChat();
+  }
+
+  renderHistory();
+}
+
+loadChats();
+</script>
+
+</body>
+</html>
