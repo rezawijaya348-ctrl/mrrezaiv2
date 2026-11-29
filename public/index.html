@@ -1,1 +1,141 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr.rez AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d0d0f;color:#eee;font-family:Arial,sans-serif}
+.app{display:flex;height:100dvh}
+.sidebar{width:260px;background:#171719;padding:18px;display:flex;flex-direction:column}
+.brand{font-size:22px;font-weight:bold;margin:10px 0 25px}
+.new{background:#262629;color:white;border:1px solid #39393d;padding:12px;border-radius:12px;text-align:left;cursor:pointer}
+.history{margin-top:20px;color:#aaa;font-size:13px}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:60px;padding:16px;border-bottom:1px solid #252527;display:flex;gap:15px;align-items:center}
+.menu{background:none;border:0;color:white;font-size:22px;cursor:pointer}
+.chat{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+.msg{padding:14px 17px;border-radius:16px;max-width:85%;white-space:pre-wrap;line-height:1.5}
+.user{background:#29292d;align-self:flex-end}
+.ai{background:#171719;align-self:flex-start}
+.welcome{margin:auto;text-align:center;color:#ddd}
+.welcome h1{font-size:28px}
+.welcome p{color:#999}
+.bottom{padding:15px;max-width:850px;width:100%;margin:auto}
+.inputbox{display:flex;background:#222225;border:1px solid #38383c;border-radius:18px;padding:10px;gap:8px}
+.inputbox textarea{flex:1;background:none;border:none;color:white;resize:none;outline:none;padding:10px;font-size:16px;max-height:150px}
+.send{border:0;background:white;color:black;border-radius:12px;padding:12px 17px;cursor:pointer}
+.note{text-align:center;color:#777;font-size:11px;margin-top:10px}
+.hidden{display:none}
+@media(max-width:600px){
+.sidebar{position:absolute;z-index:5;height:100dvh;left:0;transition:transform .2s}
+.sidebar.closed{transform:translateX(-100%)}
+.msg{max-width:95%}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<div class="brand">Mr.rez AI</div>
+<button class="new" onclick="newChat()">＋ Chat baru</button>
+<div class="history">Riwayat percakapan</div>
+<div id="history"></div>
+</aside>
+
+<main class="main">
+<header class="top">
+<button class="menu" onclick="toggleMenu()">☰</button>
+<strong>Mr.rez AI</strong>
+</header>
+
+<div class="chat" id="chat">
+<div class="welcome" id="welcome">
+<h1>Apa yang ingin kamu lakukan?</h1>
+<p>Selamat datang di Mr.rez AI.</p>
+</div>
+</div>
+
+<div class="bottom">
+<div class="inputbox">
+<textarea id="input" rows="1" placeholder="Tanyakan sesuatu kepada Mr.rez AI..." onkeydown="keySend(event)"></textarea>
+<button class="send" onclick="send()">↑</button>
+</div>
+<div class="note">Mr.rez AI dapat melakukan kesalahan. Periksa informasi penting.</div>
+</div>
+</main>
+</div>
+
+<script>
+let messages=[];
+let busy=false;
+
+function toggleMenu(){
+document.getElementById('sidebar').classList.toggle('closed');
+}
+
+function newChat(){
+messages=[];
+document.getElementById('chat').innerHTML=
+'<div class="welcome" id="welcome"><h1>Apa yang ingin kamu lakukan?</h1><p>Selamat datang di Mr.rez AI.</p></div>';
+document.getElementById('input').value='';
+}
+
+function addMessage(text,type){
+const welcome=document.getElementById('welcome');
+if(welcome)welcome.remove();
+const el=document.createElement('div');
+el.className='msg '+type;
+el.textContent=text;
+document.getElementById('chat').appendChild(el);
+document.getElementById('chat').scrollTop=document.getElementById('chat').scrollHeight;
+return el;
+}
+
+function keySend(e){
+if(e.key==='Enter'&&!e.shiftKey){
+e.preventDefault();
+send();
+}
+}
+
+async function send(){
+const input=document.getElementById('input');
+const text=input.value.trim();
+if(!text||busy)return;
+
+input.value='';
+messages.push({role:'user',content:text});
+addMessage(text,'user');
+
+const loading=addMessage('Sedang berpikir...','ai');
+busy=true;
+
+try{
+const response=await fetch('/api/chat',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({messages:messages})
+});
+
+const data=await response.json();
+loading.remove();
+
+if(!response.ok)throw new Error(data.error||'Permintaan gagal');
+
+const answer=data.response||data.reply||data.text||
+(data.result&&data.result.response)||'AI mengirim respons kosong.';
+
+messages.push({role:'assistant',content:answer});
+addMessage(answer,'ai');
+}catch(err){
+loading.textContent='Terjadi kesalahan: '+err.message;
+}
+busy=false;
+}
+</script>
+</body>
+</html>
+
