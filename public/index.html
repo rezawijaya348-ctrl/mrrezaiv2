@@ -9,427 +9,449 @@
 
 <style>
 :root {
-  --bg: #100d19;
-  --panel: #171321;
-  --panel2: #201a2d;
-  --purple: #a78bfa;
-  --purple2: #8b5cf6;
-  --text: #f4f0ff;
-  --muted: #a49bb5;
-  --border: rgba(255,255,255,.08);
+  --bg:#100d19;
+  --panel:#171321;
+  --panel2:#201a2d;
+  --purple:#a78bfa;
+  --text:#f4f0ff;
+  --muted:#a49bb5;
+  --border:rgba(255,255,255,.08);
 }
 
-* {
-  box-sizing: border-box;
-}
+* {box-sizing:border-box}
 
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  height: 100dvh;
-  overflow: hidden;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  height:100dvh;
+  overflow:hidden;
 }
 
-button, textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
+button,textarea {font:inherit}
+button {cursor:pointer}
 
 .app {
-  display: flex;
-  height: 100dvh;
+  display:flex;
+  height:100dvh;
 }
 
 /* SIDEBAR */
 
 .sidebar {
-  width: 270px;
-  background: #15111f;
-  border-right: 1px solid var(--border);
-  padding: 20px 15px;
-  display: flex;
-  flex-direction: column;
-  transition: .25s;
-  flex-shrink: 0;
-}
-
-.sidebar.hidden {
-  display: none;
+  width:270px;
+  background:#15111f;
+  border-right:1px solid var(--border);
+  padding:20px 15px;
+  display:flex;
+  flex-direction:column;
+  flex-shrink:0;
+  z-index:20;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin-bottom: 28px;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin-bottom:28px;
 }
 
 .logo {
-  width: 40px;
-  height: 40px;
-  border-radius: 13px;
-  background: linear-gradient(135deg,#a78bfa,#6d28d9);
-  display: grid;
-  place-items: center;
-  font-size: 19px;
-  font-weight: bold;
-  color: white;
+  width:40px;
+  height:40px;
+  border-radius:13px;
+  background:linear-gradient(135deg,#a78bfa,#6d28d9);
+  display:grid;
+  place-items:center;
+  font-size:19px;
+  font-weight:bold;
+  color:white;
+  flex-shrink:0;
 }
 
 .brand-name {
-  font-size: 18px;
-  font-weight: bold;
+  font-size:18px;
+  font-weight:bold;
 }
 
 .brand-sub {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 4px;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.close-menu {
+  display:none;
+  margin-left:auto;
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:white;
+  border-radius:9px;
+  width:35px;
+  height:35px;
+  font-size:22px;
 }
 
 .new-chat {
-  width: 100%;
-  border: 1px solid rgba(167,139,250,.3);
-  color: white;
-  background: linear-gradient(135deg,#8b5cf6,#6d28d9);
-  border-radius: 12px;
-  padding: 13px;
-  text-align: left;
-  margin-bottom: 25px;
+  width:100%;
+  border:1px solid rgba(167,139,250,.3);
+  color:white;
+  background:linear-gradient(135deg,#8b5cf6,#6d28d9);
+  border-radius:12px;
+  padding:13px;
+  text-align:left;
+  margin-bottom:25px;
 }
 
 .section-label {
-  font-size: 11px;
-  color: var(--muted);
-  margin: 5px 8px 12px;
-  letter-spacing: 1px;
+  font-size:11px;
+  color:var(--muted);
+  margin:5px 8px 12px;
+  letter-spacing:1px;
 }
 
 .history {
-  flex: 1;
-  overflow-y: auto;
+  flex:1;
+  overflow-y:auto;
 }
 
 .history-item {
-  padding: 11px;
-  border-radius: 10px;
-  color: #d9d1e8;
-  font-size: 13px;
-  cursor: pointer;
-  margin-bottom: 5px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  padding:11px;
+  border-radius:10px;
+  color:#d9d1e8;
+  font-size:13px;
+  cursor:pointer;
+  margin-bottom:5px;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
 }
 
 .history-item:hover,
 .history-item.active {
-  background: var(--panel2);
-  color: white;
+  background:var(--panel2);
+  color:white;
 }
 
 .sidebar-bottom {
-  border-top: 1px solid var(--border);
-  padding-top: 15px;
+  border-top:1px solid var(--border);
+  padding-top:15px;
 }
 
 .profile {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px;
 }
 
 .avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #39275d;
-  display: grid;
-  place-items: center;
-  color: #d8c8ff;
-  font-weight: bold;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#39275d;
+  display:grid;
+  place-items:center;
+  color:#d8c8ff;
+  font-weight:bold;
 }
 
 .profile small {
-  display: block;
-  color: var(--muted);
-  margin-top: 4px;
+  display:block;
+  color:var(--muted);
+  margin-top:4px;
 }
 
 /* MAIN */
 
 .main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  position: relative;
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  position:relative;
 }
 
 .topbar {
-  height: 65px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  padding: 0 20px;
-  gap: 15px;
+  height:65px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  padding:0 20px;
+  gap:15px;
+  flex-shrink:0;
 }
 
 .menu-btn {
-  border: 0;
-  background: transparent;
-  color: white;
-  font-size: 23px;
+  border:0;
+  background:transparent;
+  color:white;
+  font-size:23px;
 }
 
 .top-title {
-  font-weight: bold;
-  font-size: 15px;
+  font-weight:bold;
+  font-size:15px;
 }
 
 .status {
-  margin-left: auto;
-  font-size: 11px;
-  color: #b9a4ee;
-  background: rgba(139,92,246,.12);
-  padding: 7px 10px;
-  border-radius: 20px;
+  margin-left:auto;
+  font-size:11px;
+  color:#b9a4ee;
+  background:rgba(139,92,246,.12);
+  padding:7px 10px;
+  border-radius:20px;
 }
 
 /* CHAT */
 
 .chat-area {
-  flex: 1;
-  overflow-y: auto;
-  padding: 25px 16px 160px;
+  flex:1;
+  overflow-y:auto;
+  padding:25px 16px 160px;
 }
 
 .chat-content {
-  max-width: 780px;
-  margin: auto;
+  max-width:780px;
+  margin:auto;
 }
 
 .welcome {
-  min-height: 55vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
+  min-height:55vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
 }
 
 .welcome-logo {
-  width: 75px;
-  height: 75px;
-  border-radius: 25px;
-  background: linear-gradient(135deg,#a78bfa,#6d28d9);
-  display: grid;
-  place-items: center;
-  font-size: 30px;
-  font-weight: bold;
-  box-shadow: 0 0 50px rgba(139,92,246,.2);
-  margin-bottom: 25px;
+  width:75px;
+  height:75px;
+  border-radius:25px;
+  background:linear-gradient(135deg,#a78bfa,#6d28d9);
+  display:grid;
+  place-items:center;
+  font-size:30px;
+  font-weight:bold;
+  box-shadow:0 0 50px rgba(139,92,246,.2);
+  margin-bottom:25px;
 }
 
 .welcome h1 {
-  font-size: 27px;
-  margin: 0 0 12px;
+  font-size:27px;
+  margin:0 0 12px;
 }
 
 .welcome p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.7;
-  max-width: 430px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+  max-width:430px;
 }
 
 .suggestions {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 22px;
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:22px;
 }
 
 .suggestion {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  color: #dcd3ed;
-  padding: 10px 13px;
-  border-radius: 20px;
-  font-size: 12px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  color:#dcd3ed;
+  padding:10px 13px;
+  border-radius:20px;
+  font-size:12px;
 }
 
 .message {
-  display: flex;
-  gap: 12px;
-  margin: 22px 0;
-  align-items: flex-start;
+  display:flex;
+  gap:12px;
+  margin:22px 0;
+  align-items:flex-start;
 }
 
 .message.user {
-  flex-direction: row-reverse;
+  flex-direction:row-reverse;
 }
 
 .message-avatar {
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  background: #34234f;
-  color: #d9c5ff;
-  font-size: 12px;
-  font-weight: bold;
+  width:32px;
+  height:32px;
+  min-width:32px;
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  background:#34234f;
+  color:#d9c5ff;
+  font-size:12px;
+  font-weight:bold;
 }
 
 .message.user .message-avatar {
-  background: #514071;
+  background:#514071;
 }
 
 .message-bubble {
-  max-width: 85%;
-  padding: 13px 15px;
-  border-radius: 14px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  font-size: 14px;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
+  max-width:85%;
+  padding:13px 15px;
+  border-radius:14px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  font-size:14px;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
 }
 
 .message.user .message-bubble {
-  background: #302345;
-  border-color: rgba(167,139,250,.15);
+  background:#302345;
+  border-color:rgba(167,139,250,.15);
 }
 
 /* COMPOSER */
 
 .composer-wrap {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 15px 16px 18px;
-  background: linear-gradient(transparent,var(--bg) 22%);
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:15px 16px 18px;
+  background:linear-gradient(transparent,var(--bg) 22%);
 }
 
 .composer {
-  max-width: 780px;
-  margin: auto;
-  background: #1b1726;
-  border: 1px solid rgba(167,139,250,.25);
-  border-radius: 18px;
-  padding: 12px;
-  box-shadow: 0 10px 40px rgba(0,0,0,.2);
+  max-width:780px;
+  margin:auto;
+  background:#1b1726;
+  border:1px solid rgba(167,139,250,.25);
+  border-radius:18px;
+  padding:12px;
+  box-shadow:0 10px 40px rgba(0,0,0,.2);
 }
 
 .composer textarea {
-  width: 100%;
-  resize: none;
-  border: 0;
-  outline: 0;
-  color: white;
-  background: transparent;
-  min-height: 48px;
-  max-height: 150px;
-  font-size: 14px;
-  padding: 7px;
+  width:100%;
+  resize:none;
+  border:0;
+  outline:0;
+  color:white;
+  background:transparent;
+  min-height:48px;
+  max-height:150px;
+  font-size:14px;
+  padding:7px;
 }
 
 .composer textarea::placeholder {
-  color: #81778f;
+  color:#81778f;
 }
 
 .composer-bottom {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  display:flex;
+  align-items:center;
+  gap:8px;
 }
 
 .tool-btn {
-  border: 1px solid var(--border);
-  background: #272132;
-  color: #c8b8e7;
-  border-radius: 9px;
-  padding: 9px 11px;
-  font-size: 11px;
+  border:1px solid var(--border);
+  background:#272132;
+  color:#c8b8e7;
+  border-radius:9px;
+  padding:9px 11px;
+  font-size:11px;
 }
 
 .send-btn {
-  margin-left: auto;
-  width: 39px;
-  height: 39px;
-  border: 0;
-  border-radius: 12px;
-  background: linear-gradient(135deg,#a78bfa,#7c3aed);
-  color: white;
-  font-size: 19px;
+  margin-left:auto;
+  width:39px;
+  height:39px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(135deg,#a78bfa,#7c3aed);
+  color:white;
+  font-size:19px;
 }
 
-.send-btn:disabled {
-  opacity: .5;
-}
+.send-btn:disabled {opacity:.5}
 
 .disclaimer {
-  text-align: center;
-  color: #766e83;
-  font-size: 10px;
-  margin-top: 10px;
+  text-align:center;
+  color:#766e83;
+  font-size:10px;
+  margin-top:10px;
 }
 
 .skill-indicator {
-  color: #c4a8ff;
-  font-size: 11px;
-  padding: 5px 8px;
-  display: none;
+  color:#c4a8ff;
+  font-size:11px;
+  padding:5px 8px;
+  display:none;
 }
 
-.file-input {
-  display: none;
+.file-input {display:none}
+
+/* MOBILE MENU */
+
+.menu-backdrop {
+  display:none;
 }
 
 @media(max-width:650px) {
   .sidebar {
-    position: absolute;
-    z-index: 10;
-    height: 100%;
-    box-shadow: 15px 0 50px rgba(0,0,0,.4);
+    position:fixed;
+    top:0;
+    bottom:0;
+    left:0;
+    height:100dvh;
+    width:min(290px,85vw);
+    box-shadow:15px 0 50px rgba(0,0,0,.45);
+    transform:translateX(-110%);
+    transition:transform .25s ease;
+  }
+
+  .sidebar:not(.hidden) {
+    transform:translateX(0);
   }
 
   .sidebar.hidden {
-    display: none;
+    display:flex;
+    transform:translateX(-110%);
+  }
+
+  .close-menu {
+    display:block;
+  }
+
+  .menu-backdrop.show {
+    display:block;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    z-index:15;
   }
 
   .topbar {
-    padding: 0 13px;
+    padding:0 13px;
   }
 
   .chat-area {
-    padding-left: 12px;
-    padding-right: 12px;
+    padding-left:12px;
+    padding-right:12px;
   }
 
-  .welcome h1 {
-    font-size: 23px;
-  }
+  .welcome h1 {font-size:23px}
 
   .tool-btn {
-    font-size: 10px;
-    padding: 9px;
+    font-size:10px;
+    padding:9px;
   }
 
-  .message-bubble {
-    max-width: 90%;
-  }
+  .message-bubble {max-width:90%}
 }
 </style>
 </head>
@@ -437,6 +459,9 @@ button {
 <body>
 
 <div class="app">
+
+  <div class="menu-backdrop" id="menuBackdrop"
+    onclick="closeSidebar()"></div>
 
   <aside class="sidebar" id="sidebar">
 
@@ -446,6 +471,8 @@ button {
         <div class="brand-name">Mr.rez AI</div>
         <div class="brand-sub">Your intelligent assistant</div>
       </div>
+      <button class="close-menu"
+        onclick="closeSidebar()">×</button>
     </div>
 
     <button class="new-chat" onclick="newChat()">
@@ -470,48 +497,21 @@ button {
   <main class="main">
 
     <header class="topbar">
-      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <button class="menu-btn"
+        onclick="toggleSidebar()">☰</button>
       <div class="top-title">Mr.rez AI</div>
       <div class="status">● AI Assistant</div>
     </header>
 
     <section class="chat-area" id="chatArea">
-      <div class="chat-content" id="chatContent">
-
-        <div class="welcome" id="welcome">
-          <div class="welcome-logo">R</div>
-          <h1>Selamat datang di Mr.rez AI</h1>
-          <p>
-            Asisten AI pribadi yang siap membantu menjawab
-            pertanyaan, mencari ide, belajar, dan berkarya.
-          </p>
-
-          <div class="suggestions">
-            <button class="suggestion"
-              onclick="suggest('Bantu saya belajar')">
-              ✦ Belajar
-            </button>
-
-            <button class="suggestion"
-              onclick="suggest('Berikan ide proyek kreatif')">
-              ◈ Ide kreatif
-            </button>
-
-            <button class="suggestion"
-              onclick="suggest('Bantu saya membuat kode program')">
-              ⌘ Pemrograman
-            </button>
-          </div>
-        </div>
-
-      </div>
+      <div class="chat-content" id="chatContent"></div>
     </section>
 
     <div class="composer-wrap">
-
       <div class="composer">
 
-        <div class="skill-indicator" id="skillIndicator"></div>
+        <div class="skill-indicator"
+          id="skillIndicator"></div>
 
         <textarea
           id="prompt"
@@ -539,7 +539,8 @@ button {
             onchange="loadSkill(event)"
           >
 
-          <button class="send-btn" id="sendBtn"
+          <button class="send-btn"
+            id="sendBtn"
             onclick="sendMessage()">↑</button>
 
         </div>
@@ -548,11 +549,9 @@ button {
       <div class="disclaimer">
         Mr.rez AI dapat membuat kesalahan. Periksa informasi penting.
       </div>
-
     </div>
 
   </main>
-
 </div>
 
 <script>
@@ -580,7 +579,6 @@ function saveCurrentChat() {
   chat.skillName = activeSkillName;
   chat.title = messages.find(m => m.role === "user")?.content
     || "Percakapan Baru";
-
   chat.updated = Date.now();
 
   saveChats();
@@ -594,18 +592,19 @@ function newChat() {
   activeSkillName = "";
 
   chats.unshift({
-    id: activeId,
-    title: "Percakapan Baru",
-    messages: [],
-    skill: "",
-    skillName: "",
-    updated: Date.now()
+    id:activeId,
+    title:"Percakapan Baru",
+    messages:[],
+    skill:"",
+    skillName:"",
+    updated:Date.now()
   });
 
   saveChats();
   renderChat();
   renderHistory();
   updateSkillIndicator();
+  closeSidebar();
 
   document.getElementById("prompt").focus();
 }
@@ -622,11 +621,11 @@ function openChat(id) {
   renderChat();
   renderHistory();
   updateSkillIndicator();
+  closeSidebar();
 }
 
 function renderHistory() {
   const history = document.getElementById("history");
-
   history.innerHTML = "";
 
   chats.sort((a,b) => b.updated - a.updated);
@@ -639,7 +638,6 @@ function renderHistory() {
 
     item.textContent = chat.title || "Percakapan Baru";
     item.title = item.textContent;
-
     item.onclick = () => openChat(chat.id);
 
     history.appendChild(item);
@@ -694,11 +692,9 @@ function addMessage(text, role) {
 
   row.appendChild(avatar);
   row.appendChild(bubble);
-
   content.appendChild(row);
 
   scrollBottom();
-
   return bubble;
 }
 
@@ -720,12 +716,8 @@ async function sendMessage() {
 
   input.value = "";
 
-  messages.push({
-    role: "user",
-    content: text
-  });
-
-  addMessage(text, "user");
+  messages.push({role:"user",content:text});
+  addMessage(text,"user");
   saveCurrentChat();
 
   const loading = addMessage(
@@ -740,16 +732,14 @@ async function sendMessage() {
 
   try {
     const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        messages: messages,
-        skills: activeSkill
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        messages:messages,
+        skills:activeSkill
           ? [{
-              name: activeSkillName,
-              content: activeSkill
+              name:activeSkillName,
+              content:activeSkill
             }]
           : []
       })
@@ -770,14 +760,14 @@ async function sendMessage() {
     loading.remove();
 
     messages.push({
-      role: "assistant",
-      content: answer
+      role:"assistant",
+      content:answer
     });
 
-    addMessage(answer, "assistant");
+    addMessage(answer,"assistant");
     saveCurrentChat();
 
-  } catch (error) {
+  } catch(error) {
     loading.textContent =
       "Terjadi kesalahan: " + error.message;
 
@@ -802,7 +792,6 @@ function suggest(text) {
 
 function loadSkill(event) {
   const file = event.target.files[0];
-
   if (!file) return;
 
   if (file.size > 200 * 1024) {
@@ -856,7 +845,7 @@ function exportChat() {
   ).join("\n\n----------------\n\n");
 
   const blob = new Blob([content], {
-    type: "text/plain;charset=utf-8"
+    type:"text/plain;charset=utf-8"
   });
 
   const url = URL.createObjectURL(blob);
@@ -870,17 +859,39 @@ function exportChat() {
 }
 
 function toggleSidebar() {
-  document.getElementById("sidebar")
-    .classList.toggle("hidden");
+  const sidebar = document.getElementById("sidebar");
+
+  if (window.innerWidth <= 650) {
+    sidebar.classList.toggle("hidden");
+    updateBackdrop();
+  } else {
+    sidebar.classList.toggle("hidden");
+  }
+}
+
+function closeSidebar() {
+  if (window.innerWidth > 650) return;
+
+  document.getElementById("sidebar").classList.add("hidden");
+  updateBackdrop();
+}
+
+function updateBackdrop() {
+  const sidebar = document.getElementById("sidebar");
+  const backdrop = document.getElementById("menuBackdrop");
+
+  backdrop.classList.toggle(
+    "show",
+    window.innerWidth <= 650 &&
+    !sidebar.classList.contains("hidden")
+  );
 }
 
 function deleteCurrentChat() {
   if (!activeId) return;
-
   if (!confirm("Hapus percakapan ini?")) return;
 
   chats = chats.filter(c => c.id !== activeId);
-
   activeId = null;
   messages = [];
   activeSkill = "";
@@ -911,6 +922,23 @@ function loadChats() {
   renderHistory();
 }
 
+/* PENGATURAN AWAL MENU */
+
+function setupMenu() {
+  const sidebar = document.getElementById("sidebar");
+
+  if (window.innerWidth <= 650) {
+    sidebar.classList.add("hidden");
+  } else {
+    sidebar.classList.remove("hidden");
+  }
+
+  updateBackdrop();
+}
+
+window.addEventListener("resize", setupMenu);
+
+setupMenu();
 loadChats();
 </script>
 
